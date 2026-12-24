@@ -9,5 +9,6 @@
 .pwa-dialog .pwa-close{position:absolute;right:16px;top:14px;background:transparent;color:#626268;font-size:24px;padding:4px 12px}
 .pwa-dialog .pwa-hint{font-size:13px;line-height:1.6;margin-top:16px}
 .dark .pwa-dialog{background:#242426;color:#f5f5f7}.dark .pwa-dialog p,.dark .pwa-dialog .pwa-close{color:#b4b4ba}
-@media(max-width:600px){.brand{font-size:13px!important;gap:6px;min-height:44px}.brand .journey-logo{width:22px;height:22px;border-radius:6px}.journey-label-desktop{display:none}.journey-label-mobile{display:inline;white-space:nowrap}.global-tools{gap:2px!important}.global-tools button{font-size:13px!important;white-space:nowrap;min-height:44px;min-width:44px;padding:8px 6px!important}.global-inner{gap:6px!important;padding:0 10px!important}.pwa-dialog{padding:24px}}
+@media(max-width:600px){.brand{font-size:13px!important;gap:5px;min-height:44px}.brand .journey-logo{width:20px;height:20px;border-radius:6px}.journey-label-desktop{display:none}.journey-label-mobile{display:inline;white-space:nowrap}.global-tools{gap:2px!important}.global-tools button{font-size:13px!important;white-space:nowrap;min-height:44px;min-width:44px;padding:8px 5px!important}.global-inner{gap:4px!important;padding:0 8px!important}.pwa-dialog{padding:24px}}
+@media(max-width:365px){.brand{font-size:13px!important;gap:4px}.brand .journey-logo{display:none}.global-tools button{padding:8px 4px!important}}
 @media(display-mode:standalone){#install-app{display:none!important}.apphead{padding-top:env(safe-area-inset-top)}body{padding-bottom:env(safe-area-inset-bottom)}}
