@@ -149,6 +149,7 @@ git push
 - **Supabase publishable key 커밋 OK** — RLS로 권한 통제. 절대 노출 금지는 **service_role 키**.
 - **`_archive/` 유지** — v1 시절 백업. 회귀 시 비교용.
 - **`index.html` 단일 거대 파일** — 5000줄 넘지만 의도적. 빌드 없이 1파일 = 캐시/배포 단순.
+- **2026-12-24 Vercel 공개 배포 복구 (`travel.minkyu-park.com`)** — ChatGPT Sites(`appgprj_6abcea57cb0081918a44add10b806412`, `europe-site`) 정적 마스터 가이드 v3를 루트 `index.html`로 복구하고 `europe-2027.html`과 양방향 연결. 기존 Supabase 프로젝트 삭제에 따라 Supabase 미사용(순수 정적+브라우저 로컬 저장), 공개 페이지 원칙에 따라 모든 예약번호·금액·원본 오프라인 ZIP 제외.
 
 ---
 
@@ -207,3 +208,10 @@ git push
 - 10개 항목: PWA 설치 여부 / Service Worker / 네트워크 online·offline / Storage 사용량 (사용 MB / 할당 MB) / 캐시 개수 / Web Share API / Clipboard / Geolocation / Notifications 권한 / Touch 지원.
 - 항목별 색상 (✅ ok / ⚠️ warn / ❌ fail). 사용자가 비행기 모드 켠 뒤 다시 돌리면 SW·네트워크·캐시 상태 진단 가능.
 - 검증: 헤드리스에서 PWA 미설치(warn), SW 활성(ok), 캐시 2개(ok), Share 미지원(warn), 알림 denied(warn), 터치 2점(ok) — 모두 정상 분류. 콘솔 에러 0.
+
+### 2026-12-24 — ChatGPT Sites 기존 사이트 복구(Stage 1) 및 최신 일정 반영(Stage 2)
+- 무엇을 했나:
+  - Stage 1 (커밋 `0048c34`): Codex 폴더(`2026-09-30/sites-plugin-sites-openai-curated-remote-4/europe-site/dist` 및 `2026-12-24/new-chat/work/europe-site-export-stage/dist`, 동일 SHA-256)에서 `travel.minkyu-park.com`에 배포되던 ChatGPT Sites 원본(`2027 엄마아빠 유럽여행 · 현지 백과 통합판 v3`)을 `index.html`, `sw.js`, `pwa.js`, `pwa.css`, `manifest.webmanifest`, `assets/`(이미지 422개+아이콘 6개)로 복구. 기존 v27 캐시 자동 정리 로직을 `sw.js`에 추가하고 `europe-2027.html` 링크 연결. 공개 배포 규칙에 따라 예약번호·통화 금액(EUR/KRW/CHF/GBP/USD/CZK/HUF)·참고 단가표·예산 기본값/표·원본 오프라인 ZIP 제외.
+  - Stage 2 (본 커밋): `index.html`의 개요 카드·알림·숙박 점검·차량/문의/우선순위/현지백과/리서치 데이터 전반에 최신 40일 일정 반영 — 리스 차량(푸조 3008 하이브리드 36일, 2027-04-02 오를리 인수 → 2027-05-07 오르넥스 반납 확정, 유로카 신규 예약 신청만 남음), 그린델발트 숙소 2027-05-04~05-07(3박) 미예약·재예약 필요 및 기존 Haberdarre 언급 전량 제거, 숙소 23곳 중 22곳 확정 반영. `europe-2027.html` 상단에 `/` 복귀 링크 추가.
+- 왜 했나: `travel.minkyu-park.com` 도메인을 ChatGPT Sites에서 Vercel(`kkyyuu99/travel-app`)로 이전하면서 기존 사이트 화면이 사라졌고, 복구 후 최신 확정 일정까지 동기화하기 위해.
+- 다음 세션이 알아야 할 것: 루트 `index.html`은 ChatGPT Sites 기반 60일 통합 마스터 가이드(정적, Supabase 미사용)이며 `/europe-2027.html`은 40일 최신 요약 페이지. 기존 v27 멀티트립 PWA 코드는 `js/`, `icons/`, `manifest.json` 및 git 히스토리(`57c1a32`)에 보존되어 있음. 로컬 untracked `docs/`는 건드리지 않았음.
