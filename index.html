@@ -46,49 +46,40 @@ body.dark{--ink:#f5f5f7;--muted:#b3b3ba;--line:#414144;--white:#1d1d1f;--paper:#
 @media(max-width:419px){.a3-hero h1{font-size:29px}.a3-numbers b{font-size:24px}.a3-numbers span{font-size:11px}.a3-ribbon h2{font-size:27px}.a3-filters{grid-template-columns:1fr}.a3-filterfoot{gap:12px}}
 @media print{.a3-print-section{display:block!important;color:#000}.a3-print-section .a3-field{border:1px solid #ccc}.a3-print-section a{color:#000;text-decoration:underline}.a3-print-section h2{font-size:18pt}.a3-print-section h3{font-size:14pt}.a3-print-section p{font-size:10pt}.a3-print-section .a3-field-grid{display:block}.a3-print-section .a3-field-grid>div{margin-bottom:12px}.a3-print-section button,.a3-print-section input{display:none}.a3-print-header{display:block}.a3-sourcegrid{display:block}}
 </style>
-<script>(function(){try{var f=localStorage.getItem('travel-font-size-v1');if(['sm','md','lg','xl'].indexOf(f)>=0)document.documentElement.setAttribute('data-font',f);}catch(e){}})();</script>
-<link rel="manifest" href="/manifest.webmanifest?v=40d-v32">
+<script>(function(){try{var K='travel-settings-v1',raw=localStorage.getItem(K),s=raw?JSON.parse(raw):null;if(!s||typeof s!=='object'){s={v:1,font:'md',theme:'light',lineHeight:'normal',width:'normal',photos:'show',motion:null};var lf=localStorage.getItem('travel-font-size-v1');if(['xs','sm','md','lg','xl','xxl'].indexOf(lf)>=0)s.font=lf;try{var st=JSON.parse(localStorage.getItem('europe-family-40d-2027-v1')||'null');if(st&&st.settings&&st.settings.theme==='dark')s.theme='dark';}catch(e2){}localStorage.setItem(K,JSON.stringify(s));}var r=document.documentElement;var f=['xs','sm','md','lg','xl','xxl'].indexOf(s.font)>=0?s.font:'md';r.setAttribute('data-font',f);var tm=['light','dark','system'].indexOf(s.theme)>=0?s.theme:'light';var eff=tm==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):tm;r.setAttribute('data-theme',eff);r.setAttribute('data-theme-mode',tm);if(eff==='dark')r.classList.add('dark');var lh=['compact','normal','relaxed'].indexOf(s.lineHeight)>=0?s.lineHeight:'normal';r.setAttribute('data-lh',lh);var wd=['narrow','normal','wide'].indexOf(s.width)>=0?s.width:'normal';r.setAttribute('data-width',wd);r.setAttribute('data-photos',s.photos==='hide'?'hide':'show');var mr=s.motion===true||(s.motion===null&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);r.setAttribute('data-motion',mr?'reduce':'normal');}catch(e){}})();</script>
+<link rel="manifest" href="/manifest.webmanifest?v=40d-v33">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
 <meta name="application-name" content="유럽여행 40일">
-<link rel="stylesheet" href="/pwa.css">
+<link rel="stylesheet" href="/pwa.css?v=33">
 <style id="polish-style">
-/* v32: 4-step rem font scaling, at-a-glance summary, Galaxy Z Fold7 optimization (344~884~1440px), 44px targets & print */
-html{font-size:16px;scroll-padding-top:116px}
-html[data-font="sm"]{font-size:14px}
-html[data-font="md"]{font-size:16px}
-html[data-font="lg"]{font-size:18px}
-html[data-font="xl"]{font-size:20px}
+/* v33: Dedicated settings menu, 6-step rem font scaling, at-a-glance summary, Galaxy Z Fold7 optimization (344~884~1440px), 44px+ targets & print */
+html{font-size:16px;scroll-padding-top:72px}
 body{font-size:1.0625rem!important;line-height:1.68}
-h1{font-size:clamp(1.7rem,4.2vw,3.1rem);line-height:1.18}
-h2{font-size:clamp(1.3rem,2.4vw,1.95rem);line-height:1.3}
+h1{font-size:clamp(1.55rem,4.2vw,3.1rem);line-height:1.18}
+h2{font-size:clamp(1.25rem,2.4vw,1.95rem);line-height:1.3}
 h3{font-size:1.22rem;line-height:1.38}
 h4{font-size:1.05rem;line-height:1.45}
 .hero{padding-top:36px}
-.hero h1{font-size:clamp(1.8rem,4.4vw,3.4rem);line-height:1.14;letter-spacing:-1px;margin-bottom:16px}
+.hero h1{font-size:clamp(1.65rem,4.4vw,3.4rem);line-height:1.14;letter-spacing:-1px;margin-bottom:16px}
 .hero .subcopy,.leadcopy{font-size:1.1rem;line-height:1.65;max-width:860px}
-.hero .kicker{font-size:max(13px,.92rem);line-height:1.5;margin-bottom:10px}
+.hero .kicker{font-size:max(11.5px,.92rem);line-height:1.5;margin-bottom:10px}
 .confirmed-card h2,.todo-card h2{font-size:1.25rem;line-height:1.35;margin:4px 0 12px}
 .confirmed-list,.todo-item,.sched-table td,.rcard p,.a3-card p,.utility p,.callout,.chapterline,.review-link span,.a3-field-grid p,.a3-detail p,.rblock p,.a3-crossing p{font-size:1rem;line-height:1.68}
 .review-link strong,.rcard h3,.a3-card h3,.utility h3,.a3-field h3,.a3-crossing h3{font-size:1.15rem;line-height:1.4}
-.sched-sub,.place p,.sourceitem p,.a3-sourceitem p,.sourceflag{font-size:max(14px,.92rem);line-height:1.6}
-small,.caption,.global-meta,.hero-foot,.image-strip figcaption,.metric small,.eyebrow,.chip,.ref,.day-link,.day-link small,.day-month,.day-sections button,.note-status,.place dt,.checkrow small,.checkrow button,.sourceitem .url,.map-foot,.maplist small,.maplist .num,.footer,.fineprint,.research-ribbon .eyebrow,.research-filters label,.rcard .rmeta,.rcard .rdate,.rcard .chip,.rlabel,.day-addlink span,.day-addlink small,.a3-numbers span,.a3-card .chip,.a3-source-link small,.a3-breadcrumb,.a3-sourceitem a,.todo-item small{font-size:max(13px,.82rem)!important;line-height:1.55}
-/* Split non-sticky global bar + sticky subnav+fontbar so sticky height stays compact (~100px) */
+.sched-sub,.place p,.sourceitem p,.a3-sourceitem p,.sourceflag{font-size:max(12px,.92rem);line-height:1.6}
+small,.caption,.global-meta,.hero-foot,.image-strip figcaption,.metric small,.eyebrow,.chip,.ref,.day-link,.day-link small,.day-month,.day-sections button,.note-status,.place dt,.checkrow small,.checkrow button,.sourceitem .url,.map-foot,.maplist small,.maplist .num,.footer,.fineprint,.research-ribbon .eyebrow,.research-filters label,.rcard .rmeta,.rcard .rdate,.rcard .chip,.rlabel,.day-addlink span,.day-addlink small,.a3-numbers span,.a3-card .chip,.a3-source-link small,.a3-breadcrumb,.a3-sourceitem a,.todo-item small{font-size:max(11.5px,.82rem)!important;line-height:1.55}
+.eyebrow-ok{margin:0 0 6px;color:#15803d}
+.eyebrow-warn{margin:0 0 4px;color:#b45309}
+/* Non-sticky global bar + sleek sticky subnav with persistent Settings button */
 .apphead{position:static}
 .sticky-head{position:sticky;top:0;z-index:35;background:rgba(245,245,247,.95);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
 .dark .sticky-head{background:rgba(39,39,41,.95)}
 .subnav{background:transparent;backdrop-filter:none;border-bottom:0}
-.font-bar{border-top:1px solid var(--line);background:var(--white)}
-.font-bar-inner{max-width:1440px;margin:0 auto;padding:4px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.font-bar-label{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
-.font-group{display:inline-flex;align-items:center;gap:6px}
-.font-btn{min-height:44px;min-width:44px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:13.5px;font-weight:600;line-height:1.2;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
-.font-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-.dark .font-btn[aria-pressed="true"]{color:#000}
-.font-bar-links{display:flex;align-items:center;gap:8px}
+.sub-actions{display:inline-flex;align-items:center;gap:6px;flex:none}
 .global{height:auto;min-height:46px}
 .global-inner{min-height:46px}
-.brand,.global-tools button,.sub-inner .sosbtn,.pill,.pill.small,.text-btn,.backtop,.icon-btn,.day-sections button,.checkrow button,.nav-ext,.quick-jump a,.todo-item,.font-btn{min-height:44px}
+.brand,.global-tools button,.sub-inner .sosbtn,.pill,.pill.small,.text-btn,.backtop,.icon-btn,.day-sections button,.checkrow button,.nav-ext,.quick-jump a,.todo-item{min-height:44px}
 .brand{display:inline-flex;align-items:center}
 .global-tools button{min-width:44px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
 .sub-inner .sosbtn{min-width:44px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;padding:10px 14px;white-space:nowrap}
@@ -103,9 +94,9 @@ summary{padding:10px 0;min-height:44px;line-height:1.55;font-size:1rem}
 /* At-a-glance strip */
 .glance-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px auto 0;text-align:left}
 .glance-item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
-.glance-item .gl-k{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px;letter-spacing:.2px}
+.glance-item .gl-k{display:block;font-size:max(11.5px,.82rem);font-weight:700;color:var(--muted);margin-bottom:4px;letter-spacing:.2px}
 .glance-item .gl-v{display:block;font-size:1rem;font-weight:700;color:var(--ink);line-height:1.45}
-.glance-item .gl-s{display:block;font-size:max(13px,.82rem);color:var(--muted);margin-top:4px;line-height:1.45}
+.glance-item .gl-s{display:block;font-size:max(11.5px,.82rem);color:var(--muted);margin-top:4px;line-height:1.45}
 .glance-item.gl-warn{border-left:4px solid #b45309}
 .glance-item.gl-ok{border-left:4px solid #15803d}
 .quick-jump{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:16px auto 0;max-width:1080px;justify-content:center;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
@@ -163,7 +154,7 @@ summary{padding:10px 0;min-height:44px;line-height:1.55;font-size:1rem}
   .metricgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 20px}
   .grid.five,.grid.two,.rgrid,.a3-grid,.dir-grid,.sources-list,.day-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
   .day-layout{display:grid!important;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:24px 24px 60px}
-  .day-sidebar{display:block!important;top:116px}
+  .day-sidebar{display:block!important;top:72px}
   .map-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 260px;gap:22px}
   .maplist{display:block!important;max-height:600px}
   .map-stage{height:540px}
@@ -172,8 +163,6 @@ summary{padding:10px 0;min-height:44px;line-height:1.55;font-size:1rem}
 @media(max-width:739px){
   .glance-grid,.confirmed-hub,.grid.five,.day-photos{grid-template-columns:1fr;gap:14px}
   .quick-jump{justify-content:flex-start}
-  .font-bar-inner{padding:4px 12px;gap:6px}
-  .font-bar-links{display:none}
 }
 @media(max-width:640px){
   .container,.narrow{padding:0 14px}
@@ -187,9 +176,9 @@ summary{padding:10px 0;min-height:44px;line-height:1.55;font-size:1rem}
   .day-topline{flex-wrap:wrap;gap:8px}
   .day-topline .eyebrow{margin-top:0;width:100%}
   .date-select{min-height:44px;font-size:14px;width:auto;max-width:170px}
-  .sub-inner{padding:0 12px;gap:6px}
-  .sub-title{font-size:16px}
-  .sub-inner .sosbtn{font-size:13px;padding:8px 12px}
+  .sub-inner{padding:0 10px;gap:6px}
+  .sub-title{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .sub-inner .sosbtn{font-size:13px;padding:8px 10px}
   .sched-table td{padding:11px 8px}
   .sched-table td.t{width:3.8rem;font-size:.92rem}
   .stays-table-main,.stays-table-main tbody,.stays-table-main tr,.stays-table-main td{display:block;width:100%}
@@ -198,24 +187,25 @@ summary{padding:10px 0;min-height:44px;line-height:1.55;font-size:1rem}
   .stays-table-main td{border:0;padding:4px 0}
   .fab-top{right:12px;bottom:14px}
 }
-/* Narrow Fold7 cover screen (344px ~ 520px): 4-col equal font buttons so zero overflow even at XL */
+/* Narrow Fold7 cover screen (344px ~ 520px) */
 @media(max-width:520px){
-  .font-bar-inner{padding:4px 10px}
-  .font-bar-label{display:none}
-  .font-group{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:5px}
-  .font-btn{padding:6px 4px;font-size:13px;min-width:0;width:100%}
+  .sub-title{font-size:14px}
+  .sub-actions{gap:4px}
+  .sub-inner .sosbtn{font-size:12.5px;padding:8px 9px}
   .sched-table,.sched-table tbody,.sched-table tr,.sched-table td{display:block;width:100%}
   .sched-table tr{padding:10px 12px;border-bottom:1px solid var(--line)}
   .sched-table td{border:0;padding:2px 0}
-  .sched-table td.t{width:auto;font-size:max(13px,.88rem)}
+  .sched-table td.t{width:auto;font-size:max(11.5px,.88rem)}
   .metricgrid{gap:18px 12px}
   .metric .number{font-size:clamp(24px,6.5vw,32px)}
 }
 @media print{
-  .fab-top,.quick-jump,.nav-ext,.apphead,.sticky-head,.font-bar,.footer,.modal,.toast,.skip{display:none!important}
+  .fab-top,.quick-jump,.nav-ext,.apphead,.sticky-head,.footer,.modal,.toast,.skip{display:none!important}
   .sched-card,.day-photos figure{break-inside:avoid}
 }
 </style>
+<link rel="stylesheet" href="/settings.css?v=33">
+<script defer src="/settings.js?v=33"></script>
 <script defer src="/pwa.js"></script></head><body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
 <header class="apphead">
@@ -245,7 +235,10 @@ summary{padding:10px 0;min-height:44px;line-height:1.55;font-size:1rem}
       <button data-go="driving" type="button">운전·안전</button>
       <a class="nav-ext" href="/europe-2027.html">요약표 ↗</a>
     </nav>
-    <button class="sosbtn" id="sos-btn" type="button">긴급 연락</button>
+    <div class="sub-actions">
+      <button class="settings-trigger" id="settings-open-btn" type="button" aria-haspopup="dialog" aria-controls="travel-settings-drawer" aria-expanded="false"><span class="ts-gear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span>설정</span></button>
+      <button class="sosbtn" id="sos-btn" type="button">긴급 연락</button>
+    </div>
   </div>
   <nav aria-label="모바일 목차" class="navtray" id="navtray">
     <a class="nav-ext" href="/europe-2027.html">40일 한눈에 요약표 열기 →</a>
@@ -259,16 +252,6 @@ summary{padding:10px 0;min-height:44px;line-height:1.55;font-size:1rem}
     <button data-go="driving" type="button">운전·안전</button>
     <button data-go="review" type="button">출처·원칙</button>
   </nav></div>
-  <div class="font-bar"><div class="font-bar-inner">
-    <span class="font-bar-label">글자 크기</span>
-    <div class="font-group" role="group" aria-label="글자 크기 설정">
-      <button type="button" class="font-btn" data-font-set="sm" aria-pressed="false">작게</button>
-      <button type="button" class="font-btn" data-font-set="md" aria-pressed="true">보통</button>
-      <button type="button" class="font-btn" data-font-set="lg" aria-pressed="false">크게</button>
-      <button type="button" class="font-btn" data-font-set="xl" aria-pressed="false">아주 크게</button>
-    </div>
-    <span class="font-bar-links caption">3/30~5/8 · 21/23 확정 · 그린델발트 미예약 · 제니튜드 확인 필요</span>
-  </div></div>
 </div>
 
 <main id="main">
@@ -302,7 +285,7 @@ summary{padding:10px 0;min-height:44px;line-height:1.55;font-size:1rem}
 
     <div class="confirmed-hub" id="latest-schedule-summary">
       <article class="confirmed-card">
-        <p class="eyebrow" style="margin:0 0 6px;color:#15803d">CONFIRMED 40-DAY PLAN · 2026-12-24 기준</p>
+        <p class="eyebrow eyebrow-ok">CONFIRMED 40-DAY PLAN · 2026-12-24 기준</p>
         <h2>39박 40일 확정 본일정 현황</h2>
         <ul class="confirmed-list">
           <li><b>항공:</b> 3/30 인천 10:50 → 베이징 경유 → 파리 18:20 / 5/8 제네바 13:20 → 베이징 경유 → 5/9 인천 11:35</li>
@@ -314,7 +297,7 @@ summary{padding:10px 0;min-height:44px;line-height:1.55;font-size:1rem}
         <div class="actions" style="margin:0"><button class="pill" data-go="days" type="button">날짜별 40일 일정 열기</button><a class="pill secondary" href="/europe-2027.html">요약표 보기 →</a></div>
       </article>
       <article class="todo-card" id="remaining-tasks-card">
-        <div class="todo-head"><div><p class="eyebrow" style="margin:0 0 4px;color:#b45309">REMAINING TASKS</p><h2 style="margin:0">지금 남은 할 일</h2></div><span class="todo-badge" id="rem-progress">0 / 3 완료</span></div>
+        <div class="todo-head"><div><p class="eyebrow eyebrow-warn">REMAINING TASKS</p><h2 style="margin:0">지금 남은 할 일</h2></div><span class="todo-badge" id="rem-progress">0 / 3 완료</span></div>
         <div class="todo-list" id="rem-checklist">
           <label class="todo-item"><input type="checkbox" data-rem-task="europcar"/><span><strong>유로카 리스 신규 예약 신청</strong><small>푸조 3008 하이브리드 36일 확정 (4/2 오를리 인수 → 5/7 오르넥스 반납)</small></span></label>
           <label class="todo-item"><input type="checkbox" data-rem-task="grindelwald"/><span><strong class="unbooked-txt">그린델발트 숙소 재예약 (2027-05-04 ~ 05-07 · 3박)</strong><small>미예약 상태 · 3인 기준 재예약 필요 (숙소 21/23 확정)</small></span></label>
@@ -677,14 +660,6 @@ const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>Array.from(r.quer
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='europe-family-40d-2027-v1';
 const REM_KEY='europe-2027-remaining-tasks-v1';
-const FONT_KEY='travel-font-size-v1';
-function getFontStep(){try{const v=localStorage.getItem(FONT_KEY);return ['sm','md','lg','xl'].includes(v)?v:'md';}catch{return 'md';}}
-function setFontStep(step){
- const s=['sm','md','lg','xl'].includes(step)?step:'md';
- document.documentElement.setAttribute('data-font',s);
- try{localStorage.setItem(FONT_KEY,s);}catch{}
- $$('[data-font-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fontSet===s)));
-}
 let storageOK=true, saveTimer, toastTimer, currentModalFocus=null;
 const defaults={version:1,atlas:{tab:'cards',stars:{},journal:''},view:'overview',day:0,checks:{},notes:{},settings:{plate:'',height:'',fuel:'',emergency:'',theme:'light',large:false},bookings:{},research:{clock:{start:'08:30',drive:'180',visit:'150',rest:'75',transfer:'45',buffer:'45'},slot:{time:'10:00',ride:'40',walk:'20',buffer:'25'}}};
 let state=structuredClone(defaults);
@@ -710,7 +685,13 @@ function save(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStora
 function toast(text){const n=$('#toast');n.textContent=text;n.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.classList.remove('show'),3200);}
 function sref(...ids){return '<span class="refs">'+ids.map(id=>`<button class="ref" type="button" data-source="${id}">${id}</button>`).join(' ')+'</span>';}
 function chip(t){return `<span class="chip">${esc(t)}</span>`;}
-function applyTheme(){document.body.classList.toggle('dark',state.settings.theme==='dark');$('#theme-btn').textContent=state.settings.theme==='dark'?'밝게':'어둡게';setFontStep(getFontStep());}
+function applyTheme(){
+ const eff=window.TravelSettings?window.TravelSettings.resolveTheme():(document.documentElement.getAttribute('data-theme')||state.settings.theme);
+ const isDark=eff==='dark';
+ state.settings.theme=isDark?'dark':'light';
+ document.body.classList.toggle('dark',isDark);
+ $('#theme-btn').textContent=isDark?'밝게':'어둡게';
+}
 function hydrateImages(root=document,eager=false){$$('img[data-img]',root).forEach(im=>{const k=im.dataset.img;if(IMAGES[k]&&!im.getAttribute('src'))im.src=IMAGES[k];if(eager)im.loading='eager';});}
 function regionName(id){return DATA.regions.find(r=>r.id===id)?.label||id;}
 
@@ -1047,10 +1028,18 @@ function init(){
   const bg=$('#rem-progress');if(bg)bg.textContent=`${done} / ${boxes.length} 완료`;
  }
  syncRem();
+ window.addEventListener('travel:checklist-reset',()=>{
+  state.checks={};
+  syncRem();
+  if(state.view==='prepare')renderTasks();
+  if(state.view==='atlas'&&atlasTab==='pack')renderAtlasPack();
+  if($('#r-preflight'))$$('input',$('#r-preflight')).forEach(i=>i.checked=false);
+ });
+ window.addEventListener('travel:settings-change',()=>applyTheme());
+ window.addEventListener('storage',e=>{if(e.key===REM_KEY)syncRem();});
 
  document.addEventListener('click',async ev=>{
   const t=ev.target;
-  if(t.closest('[data-font-set]')){setFontStep(t.closest('[data-font-set]').dataset.fontSet);return;}
   if(t.closest('[data-go]')){go(t.closest('[data-go]').dataset.go);return;}
   if(t.closest('[data-day]')){pickDay(t.closest('[data-day]').dataset.day);return;}
   if(t.closest('[data-searchday]')){const i=t.closest('[data-searchday]').dataset.searchday;closeModal();pickDay(i);return;}
@@ -1080,7 +1069,7 @@ function init(){
  $('#day-date-select').addEventListener('change',e=>pickDay(e.target.value));
  $('#day-sidebar-search').addEventListener('input',renderDayList);
  $('#prev-day').onclick=()=>pickDay(state.day-1);$('#next-day').onclick=()=>pickDay(state.day+1);
- $('#theme-btn').onclick=()=>{state.settings.theme=state.settings.theme==='dark'?'light':'dark';applyTheme();save();};
+ $('#theme-btn').onclick=()=>{const next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';if(window.TravelSettings)window.TravelSettings.set('theme',next);else{state.settings.theme=next;applyTheme();save();}};
  $('#menu-btn').onclick=()=>{const o=$('#navtray').classList.toggle('open');$('#menu-btn').setAttribute('aria-expanded',o);};
  $('#search-btn').onclick=showSearch;$('#global-search').addEventListener('input',renderSearch);
  $('#sos-btn').onclick=()=>{openModal('info-modal');$('#info-title').textContent='긴급 연락·안전';$('#info-body').innerHTML=ARTICLES.safety;};

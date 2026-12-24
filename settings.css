@@ -1,0 +1,618 @@
+/* Shared Settings Menu & Reading Preferences (v33) — index.html + europe-2027.html */
+
+/* 1. 6-step rem font scale (including smaller step xs=0.8) */
+html{font-size:16px}
+html[data-font="xs"]{font-size:12.8px}
+html[data-font="sm"]{font-size:14.4px}
+html[data-font="md"]{font-size:16px}
+html[data-font="lg"]{font-size:18px}
+html[data-font="xl"]{font-size:20px}
+html[data-font="xxl"]{font-size:22.4px}
+
+/* 2. Line height scale */
+:root{--ts-lh:1.68}
+html[data-lh="compact"]{--ts-lh:1.42}
+html[data-lh="normal"]{--ts-lh:1.68}
+html[data-lh="relaxed"]{--ts-lh:1.96}
+
+html[data-lh] body,
+html[data-lh] .confirmed-list,
+html[data-lh] .todo-item,
+html[data-lh] .sched-table td,
+html[data-lh] .rcard p,
+html[data-lh] .a3-card p,
+html[data-lh] .utility p,
+html[data-lh] .callout,
+html[data-lh] .chapterline,
+html[data-lh] .review-link span,
+html[data-lh] .a3-field-grid p,
+html[data-lh] .a3-detail p,
+html[data-lh] .rblock p,
+html[data-lh] .a3-crossing p,
+html[data-lh] .stay-body,
+html[data-lh] .sub,
+html[data-lh] .sched-sub,
+html[data-lh] td{
+  line-height:var(--ts-lh)!important;
+}
+
+/* 3. Content width scale (mainly desktop & Fold7 unfolded; safely capped at 100%) */
+html[data-width="narrow"] .container{max-width:720px}
+html[data-width="narrow"] .narrow{max-width:680px}
+html[data-width="narrow"] .day-layout{max-width:780px}
+html[data-width="wide"] .container{max-width:1540px}
+html[data-width="wide"] .narrow{max-width:1300px}
+html[data-width="wide"] .day-layout{max-width:1640px}
+
+html[data-width="narrow"] .e27-col{max-width:720px}
+html[data-width="normal"] .e27-col{max-width:1120px}
+html[data-width="wide"] .e27-col{max-width:1440px}
+
+/* 4. Photos hide mode (hide decorative/reference photos cleanly, keep UI icons & SVG map) */
+html[data-photos="hide"] .image-strip,
+html[data-photos="hide"] #day-photos-wrap,
+html[data-photos="hide"] .day-photos,
+html[data-photos="hide"] .place img,
+html[data-photos="hide"] .a3-hero-photo img,
+html[data-photos="hide"] .original .sight .ph,
+html[data-photos="hide"] .decorative-photo{
+  display:none!important;
+}
+html[data-photos="hide"] .a3-hero-photo{
+  grid-template-columns:1fr!important;
+}
+
+/* 5. Reduce motion mode */
+html[data-motion="reduce"]{
+  scroll-behavior:auto!important;
+}
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after{
+  animation-duration:.001ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.001ms!important;
+  scroll-behavior:auto!important;
+}
+html[data-motion="reduce"] button:active,
+html[data-motion="reduce"] .pill:active{
+  transform:none!important;
+}
+
+/* 6. Shared dark theme polish (images remain completely unchanged) */
+html[data-theme="dark"],
+html[data-theme="dark"] body{
+  --ink:#f5f5f7;
+  --muted:#b8b8c0;
+  --line:#414144;
+  --white:#1d1d1f;
+  --paper:#272729;
+  --pearl:#2a2a2c;
+  --blue:#4da6ff;
+  --focus:#7ac0ff;
+}
+html[data-theme="dark"] .sticky-head{
+  background:rgba(29,29,31,.96);
+}
+html[data-theme="dark"] .eyebrow-ok{color:#4ade80!important}
+html[data-theme="dark"] .eyebrow-warn{color:#fbbf24!important}
+html[data-theme="dark"] .unbooked-txt{color:#fbbf24}
+html[data-theme="dark"] .check-txt{color:#93c5fd}
+html[data-theme="dark"] .navtray{background:#272729}
+html[data-theme="dark"] .navtray button{color:#f5f5f7}
+html[data-theme="dark"] .navtray button.active{color:#4da6ff}
+html[data-theme="dark"] .pill{background:#4da6ff;border-color:#4da6ff;color:#0b111a}
+html[data-theme="dark"] .pill.secondary{background:transparent;color:#4da6ff}
+html[data-theme="dark"] .nav-ext{background:#4da6ff;color:#0b111a!important}
+html[data-theme="dark"] .sub-inner .sosbtn{background:#f5f5f7;color:#111}
+html[data-theme="dark"] .fab-top{background:#f5f5f7;color:#111;border-color:#555}
+html[data-theme="dark"] .modal-close{background:#343438;color:#f5f5f7}
+html[data-theme="dark"] select,
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea{
+  background:#1d1d1f;
+  color:#f5f5f7;
+  border-color:#525258;
+}
+
+/* 7. Persistent Settings Trigger Button (always visible in sticky header) */
+.settings-trigger{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:44px;
+  min-width:44px;
+  padding:8px 14px;
+  border-radius:999px;
+  border:1.5px solid #23406b;
+  background:#eff5fc;
+  color:#142844;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.2;
+  white-space:nowrap;
+  cursor:pointer;
+  flex:none;
+}
+.settings-trigger:hover{
+  background:#dce9f8;
+}
+.settings-trigger:focus-visible{
+  outline:2px solid #0071e3;
+  outline-offset:2px;
+}
+.settings-trigger .ts-gear{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px;
+  height:18px;
+  flex:none;
+}
+.settings-trigger .ts-gear svg{
+  width:18px;
+  height:18px;
+  display:block;
+}
+html[data-theme="dark"] .settings-trigger{
+  background:#2c3a4f;
+  border-color:#7ac0ff;
+  color:#f5f5f7;
+}
+html[data-theme="dark"] .settings-trigger:hover{
+  background:#374963;
+}
+@media(max-width:420px){
+  .settings-trigger{
+    padding:8px 10px;
+    font-size:13.5px;
+    gap:4px;
+  }
+}
+
+/* 8. Settings Drawer Overlay & Panel (stable sizing so controls never clip even at xxl=1.4x) */
+html.ts-lock,
+html.ts-lock body{
+  overflow:hidden;
+}
+
+.ts-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:160;
+  background:rgba(12,18,28,.56);
+  display:none;
+  justify-content:flex-end;
+  align-items:stretch;
+  backdrop-filter:blur(2px);
+}
+.ts-backdrop.ts-open{
+  display:flex;
+}
+
+.ts-drawer{
+  width:min(440px,100vw);
+  max-width:100vw;
+  height:100dvh;
+  max-height:100dvh;
+  background:#ffffff;
+  color:#1c2430;
+  display:flex;
+  flex-direction:column;
+  box-shadow:-12px 0 36px rgba(0,0,0,.24);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  overflow:hidden;
+}
+html[data-theme="dark"] .ts-drawer{
+  background:#1f2126;
+  color:#f5f5f7;
+  border-left:1px solid #3c3f46;
+}
+
+.ts-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 18px;
+  border-bottom:1px solid #dde3ec;
+  background:#f7f9fc;
+  flex:none;
+}
+html[data-theme="dark"] .ts-head{
+  background:#282b31;
+  border-bottom-color:#3c3f46;
+}
+.ts-title-wrap{
+  min-width:0;
+}
+.ts-title{
+  margin:0;
+  font-size:19px;
+  font-weight:700;
+  line-height:1.3;
+  letter-spacing:-.2px;
+  color:inherit;
+}
+.ts-subtitle{
+  margin:2px 0 0;
+  font-size:13px;
+  color:#4b5563;
+  line-height:1.4;
+}
+html[data-theme="dark"] .ts-subtitle{
+  color:#b8b8c0;
+}
+.ts-close{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-height:48px;
+  min-width:74px;
+  padding:0 14px;
+  border-radius:999px;
+  border:1.5px solid #cbd5e1;
+  background:#ffffff;
+  color:#1c2430;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  flex:none;
+  white-space:nowrap;
+}
+.ts-close:hover{
+  background:#eef2f7;
+}
+html[data-theme="dark"] .ts-close{
+  background:#343840;
+  border-color:#565b66;
+  color:#f5f5f7;
+}
+html[data-theme="dark"] .ts-close:hover{
+  background:#424752;
+}
+
+.ts-body{
+  flex:1;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:16px 18px 28px;
+  -webkit-overflow-scrolling:touch;
+}
+
+.ts-group{
+  padding:16px 0;
+  border-bottom:1px solid #e5e9f0;
+}
+.ts-group:first-child{
+  padding-top:4px;
+}
+.ts-group:last-child{
+  border-bottom:0;
+}
+html[data-theme="dark"] .ts-group{
+  border-bottom-color:#383b42;
+}
+
+.ts-group-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:10px;
+  flex-wrap:wrap;
+}
+.ts-group-label{
+  margin:0;
+  font-size:16px;
+  font-weight:700;
+  color:inherit;
+}
+.ts-group-val{
+  font-size:13px;
+  font-weight:700;
+  color:#23406b;
+  background:#eaf2fc;
+  padding:3px 10px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+html[data-theme="dark"] .ts-group-val{
+  background:#2c3a4f;
+  color:#93c5fd;
+}
+.ts-help{
+  margin:0 0 10px;
+  font-size:13.5px;
+  color:#4b5563;
+  line-height:1.5;
+}
+html[data-theme="dark"] .ts-help{
+  color:#b8b8c0;
+}
+
+/* Option grids — >=48px touch targets */
+.ts-grid{
+  display:grid;
+  gap:8px;
+}
+.ts-grid-font{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.ts-grid-3{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.ts-grid-2{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+@media(max-width:400px){
+  .ts-grid-font{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .ts-head{padding:12px 14px}
+  .ts-body{padding:14px 14px 24px}
+}
+
+.ts-opt{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  min-height:48px;
+  padding:8px 8px;
+  border-radius:12px;
+  border:1.5px solid #cbd5e1;
+  background:#f8fafc;
+  color:#1c2430;
+  font-family:inherit;
+  font-size:14.5px;
+  font-weight:700;
+  line-height:1.25;
+  text-align:center;
+  cursor:pointer;
+  min-width:0;
+}
+.ts-opt small{
+  font-size:12px!important;
+  font-weight:600;
+  color:#526071;
+  line-height:1.2;
+}
+.ts-opt:hover{
+  border-color:#23406b;
+  background:#eff5fc;
+}
+.ts-opt[aria-pressed="true"]{
+  background:#23406b;
+  border-color:#23406b;
+  color:#ffffff;
+}
+.ts-opt[aria-pressed="true"] small{
+  color:#dbeafe;
+}
+html[data-theme="dark"] .ts-opt{
+  background:#2a2d34;
+  border-color:#494e59;
+  color:#f5f5f7;
+}
+html[data-theme="dark"] .ts-opt small{
+  color:#b8b8c0;
+}
+html[data-theme="dark"] .ts-opt:hover{
+  border-color:#7ac0ff;
+  background:#333844;
+}
+html[data-theme="dark"] .ts-opt[aria-pressed="true"]{
+  background:#4da6ff;
+  border-color:#4da6ff;
+  color:#0b111a;
+}
+html[data-theme="dark"] .ts-opt[aria-pressed="true"] small{
+  color:#0f2036;
+}
+
+/* Live font/line-height preview inside drawer */
+.ts-preview{
+  margin-top:10px;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid #dde3ec;
+  background:#f8fafc;
+  color:#1c2430;
+  font-size:1.0625rem;
+  line-height:var(--ts-lh,1.68);
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+html[data-theme="dark"] .ts-preview{
+  background:#282b31;
+  border-color:#41454f;
+  color:#f5f5f7;
+}
+
+/* Toggle row (>=48px) */
+.ts-toggle-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  min-height:54px;
+  padding:10px 14px;
+  border-radius:12px;
+  border:1.5px solid #cbd5e1;
+  background:#f8fafc;
+  color:#1c2430;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:700;
+  text-align:left;
+  cursor:pointer;
+}
+.ts-toggle-row:hover{
+  border-color:#23406b;
+  background:#eff5fc;
+}
+html[data-theme="dark"] .ts-toggle-row{
+  background:#2a2d34;
+  border-color:#494e59;
+  color:#f5f5f7;
+}
+html[data-theme="dark"] .ts-toggle-row:hover{
+  border-color:#7ac0ff;
+  background:#333844;
+}
+.ts-toggle-text{
+  min-width:0;
+}
+.ts-toggle-text small{
+  display:block;
+  font-size:12.5px!important;
+  font-weight:500;
+  color:#526071;
+  margin-top:2px;
+  line-height:1.4;
+}
+html[data-theme="dark"] .ts-toggle-text small{
+  color:#b8b8c0;
+}
+.ts-switch-pill{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:62px;
+  min-height:32px;
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:13.5px;
+  font-weight:700;
+  background:#e2e8f0;
+  color:#334155;
+}
+.ts-toggle-row[aria-pressed="true"] .ts-switch-pill{
+  background:#23406b;
+  color:#ffffff;
+}
+html[data-theme="dark"] .ts-switch-pill{
+  background:#3f444f;
+  color:#e2e8f0;
+}
+html[data-theme="dark"] .ts-toggle-row[aria-pressed="true"] .ts-switch-pill{
+  background:#4da6ff;
+  color:#0b111a;
+}
+
+/* Action / reset buttons (>=48px) */
+.ts-actions{
+  display:grid;
+  gap:10px;
+}
+.ts-action-btn{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  min-height:52px;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1.5px solid #d97706;
+  background:#fffbeb;
+  color:#92400e;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:700;
+  text-align:left;
+  cursor:pointer;
+}
+.ts-action-btn:hover{
+  background:#fef3c7;
+}
+.ts-action-btn.ts-action-neutral{
+  border-color:#94a3b8;
+  background:#f8fafc;
+  color:#1c2430;
+}
+.ts-action-btn.ts-action-neutral:hover{
+  background:#e2e8f0;
+}
+html[data-theme="dark"] .ts-action-btn{
+  background:#342613;
+  border-color:#d97706;
+  color:#fde68a;
+}
+html[data-theme="dark"] .ts-action-btn:hover{
+  background:#453219;
+}
+html[data-theme="dark"] .ts-action-btn.ts-action-neutral{
+  background:#2a2d34;
+  border-color:#5b616e;
+  color:#f5f5f7;
+}
+html[data-theme="dark"] .ts-action-btn.ts-action-neutral:hover{
+  background:#383d47;
+}
+
+.ts-foot{
+  flex:none;
+  padding:12px 18px;
+  border-top:1px solid #dde3ec;
+  background:#f7f9fc;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+html[data-theme="dark"] .ts-foot{
+  background:#282b31;
+  border-top-color:#3c3f46;
+}
+.ts-status{
+  font-size:13px;
+  color:#4b5563;
+  min-width:0;
+}
+html[data-theme="dark"] .ts-status{
+  color:#b8b8c0;
+}
+.ts-done-btn{
+  min-height:48px;
+  min-width:92px;
+  padding:0 18px;
+  border-radius:999px;
+  border:0;
+  background:#23406b;
+  color:#ffffff;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  flex:none;
+}
+html[data-theme="dark"] .ts-done-btn{
+  background:#4da6ff;
+  color:#0b111a;
+}
+
+.ts-drawer :focus-visible{
+  outline:2px solid #0071e3;
+  outline-offset:2px;
+}
+html[data-theme="dark"] .ts-drawer :focus-visible{
+  outline-color:#7ac0ff;
+}
+
+@media print{
+  .settings-trigger,
+  .ts-backdrop{
+    display:none!important;
+  }
+}
